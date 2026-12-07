@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00000000">
+  <title>Android Edge-to-Edge Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; width: 100%; }
+    body {
+      min-height: 100vh;
+      color: white;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(145deg, #111827 0%, #312e81 45%, #db2777 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    main { width: min(100%, 440px); }
+    .label { letter-spacing: .16em; text-transform: uppercase; font-size: 12px; opacity: .8; }
+    h1 { font-size: clamp(32px, 9vw, 52px); line-height: 1.05; margin: 14px 0; }
+    p { line-height: 1.6; color: #fce7f3; }
+    .panel { margin-top: 28px; padding: 20px; border: 1px solid #ffffff55; background: #ffffff18; border-radius: 20px; backdrop-filter: blur(10px); }
+    #clock { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .small { font-size: 13px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="label">Android WebView test page</div>
+    <h1>Edge-to-Edge<br>Display Test</h1>
+    <p>This colorful background is intentionally designed to reach the very top and bottom edges of the screen.</p>
+    <section class="panel">
+      <div id="clock">--:--:--</div>
+      <p class="small">If the native status bar is transparent, this gradient should be visible behind its icons.</p>
+    </section>
+    <p class="small">Offline HTML • JavaScript enabled • Android 14 test</p>
+  </main>
+  <script>
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
